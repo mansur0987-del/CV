@@ -14,7 +14,7 @@ System design, microservices, requirements analysis, API contracts, UML, payment
 - Coordinate priorities and technical delivery across two project teams and one product team.
 - Reduced idea-to-feature cycle time by 30–40% using AI-assisted specifications, Git-based documentation, test generation and code reviews.
 - Reduced production incident resolution time from 2–3 days to under one day through AI-assisted root-cause analysis.
-- Designed and built the AI Code Knowledge Platform (AICKP) with Python, React, MCP and Memgraph for code analysis, documentation and AI chat; currently in user testing.
+- Independently designed and built AI Code Knowledge Platform (AICKP) for code knowledge extraction and documentation, used across 10 projects and 5 products at X5; added MCP access from Codex and OpenCode.
 
 ### X5 Tech — Systems Analyst | Oct 2023 – Aug 2025
 - Designed a tax monitoring platform now serving 13 legal entities and 40+ users, integrating SAP, the Federal Tax Service (FNS) and corporate systems.
