@@ -37,6 +37,7 @@ export default function AIResearchPage() {
         t("ai.solution3"),
         t("ai.solution4"),
         t("ai.solution5"),
+        t("ai.solution6"),
       ],
     },
     {

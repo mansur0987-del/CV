@@ -35,6 +35,12 @@ for (const slug of projectPaths) {
   const html = read(outputPath);
   assert.ok(html.includes(`https://mansur.club/projects/${slug}`), `Missing canonical URL for ${slug}`);
   assert.ok(html.includes('<meta name="description"'), `Missing description for ${slug}`);
+  if (slug === "ai-research") {
+    for (const token of ["10 projects", "5 products", "MCP", "Codex", "OpenCode"]) {
+      assert.ok(html.includes(token), "AICKP case study missing " + token);
+    }
+    assert.ok(!html.includes("user testing"), "Stale AICKP status in case study");
+  }
 }
 
 const llms = read("llms.txt");
@@ -44,6 +50,10 @@ assert.ok(llms.includes("https://mansur.club/resume.txt"));
 assert.ok(resume.includes("Mansur Kakushkin"));
 assert.ok(resume.includes("X5 Tech"));
 assert.ok(resume.includes("AI Code Knowledge Platform"));
+for (const token of ["10 projects", "5 products", "MCP", "Codex", "OpenCode"]) {
+  assert.ok(resume.includes(token), "English resume missing AICKP detail: " + token);
+  assert.ok(llms.includes(token), "AI-readable site map missing AICKP detail: " + token);
+}
 assert.ok(resume.includes("SBP payment routing"), "Missing payment integration experience");
 
 const printResume = read("resume-print.html");
@@ -59,6 +69,11 @@ for (const content of [resume, printResume, printResumeRu, read("resume-ru.md")]
 }
 assert.ok(printResume.includes("qualification in progress"));
 assert.ok(printResumeRu.includes("в процессе получения"));
+for (const content of [read("resume-ru.md"), printResumeRu]) {
+  for (const token of ["10 проектах", "5 продуктах", "MCP", "Codex", "OpenCode"]) {
+    assert.ok(content.includes(token), "Russian resume missing AICKP detail: " + token);
+  }
+}
 for (const html of [printResume, printResumeRu]) {
   assert.match(html, /@page\{size:A4/);
   assert.ok(!/<(?:table|img|svg|canvas)\b/i.test(html), "Resume must stay text-based and single-column");
@@ -73,6 +88,10 @@ for (const name of ["Mansur_Kakushkin_CV_EN.pdf", "Mansur_Kakushkin_CV_RU.pdf"])
   assert.ok(pdf.subarray(0, 5).toString() === "%PDF-", "Invalid published PDF: " + name);
 }
 assert.ok(home.includes("13 legal entities"));
+for (const token of ["10 projects", "5 products", "Codex", "OpenCode"]) {
+  assert.ok(home.includes(token), "Home missing AICKP detail: " + token);
+}
+assert.ok(!home.includes("user testing"), "Stale AICKP status on home");
 assert.ok(home.includes("B2"));
 assert.ok(home.includes("Education &amp; credentials") || home.includes("Education & credentials"));
 assert.ok(home.includes("https://mansur.club/"), "Missing home canonical");

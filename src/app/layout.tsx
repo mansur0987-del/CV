@@ -34,6 +34,8 @@ export const metadata: Metadata = {
     "MCP",
     "Graph RAG",
     "AI Agents",
+    "AI Code Knowledge Platform",
+    "AICKP",
   ],
   authors: [{ name: "Mansur Kakushkin", url: "https://mansur.club" }],
   twitter: {
@@ -68,7 +70,7 @@ const profileStructuredData = {
     image: "https://mansur.club/avatar.png",
     jobTitle: "Senior Systems Analyst",
     knowsLanguage: [{ "@type": "Language", name: "English", description: "CEFR B2 (self-assessed)" }],
-    description: "Senior Systems Analyst working on enterprise system design, APIs, SAP integrations, data platforms, AI agents, RAG and MCP.",
+    description: "Senior Systems Analyst working on enterprise system design, integrations, data platforms and applied AI; designed and built AICKP, used across 10 projects and 5 products at X5, with MCP access for external AI agents.",
     knowsAbout: [
       "Systems Analysis",
       "Solution Architecture",
